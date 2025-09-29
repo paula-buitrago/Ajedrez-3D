@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajedrez 3D - A-Frame</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.4.2/aframe.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <a-scene background="color: #87CEEB">
+    <!-- Cámara con controles -->
+    <a-entity camera look-controls wasd-controls position="0 8 12" rotation="-30 0 0"></a-entity>
+    
+    <!-- Iluminación -->
+    <a-light type="ambient" color="#fff" intensity="0.6"></a-light>
+    <a-light type="directional" position="5 10 5" intensity="0.8" color="#fff"></a-light>
+    <a-light type="point" position="-5 8 5" intensity="0.5" color="#fff"></a-light>
+    
+    <!-- Tablero de ajedrez -->
+    <a-entity id="tablero" position="0 0 0">
+      <!-- Crear casillas del tablero -->
+      <a-entity id="casillas"></a-entity>
+      
+      <!-- Base del tablero -->
+      <a-box position="0 -0.3 0" width="8.4" height="0.4" depth="8.4" color="#654321"></a-box>
+      <a-box position="0 -0.6 0" width="9" height="0.2" depth="9" color="#8B4513"></a-box>
+    </a-entity>
+
+    <!-- Piezas Blancas -->
+    <!-- Torres -->
+    <a-entity id="torre-b1" position="-3.5 0.5 3.5">
+      <a-cylinder radius="0.3" height="0.8" color="#F5F5DC"></a-cylinder>
+      <a-box position="0 0.5 0" width="0.7" height="0.2" depth="0.7" color="#F5F5DC"></a-box>
+      <a-box position="-0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+      <a-box position="0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+      <a-box position="-0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+      <a-box position="0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+    </a-entity>
+    
+    <a-entity id="torre-b2" position="3.5 0.5 3.5">
+      <a-cylinder radius="0.3" height="0.8" color="#F5F5DC"></a-cylinder>
+      <a-box position="0 0.5 0" width="0.7" height="0.2" depth="0.7" color="#F5F5DC"></a-box>
+      <a-box position="-0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+      <a-box position="0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+      <a-box position="-0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+      <a-box position="0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#F5F5DC"></a-box>
+    </a-entity>
+
+    <!-- Caballos -->
+    <a-entity id="caballo-b1" position="-2.5 0.5 3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.1" height="0.8" color="#F5F5DC"></a-cone>
+      <a-box position="0 0.5 0.2" width="0.15" height="0.4" depth="0.3" color="#F5F5DC"></a-box>
+      <a-sphere position="0 0.75 0.3" radius="0.15" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    
+    <a-entity id="caballo-b2" position="2.5 0.5 3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.1" height="0.8" color="#F5F5DC"></a-cone>
+      <a-box position="0 0.5 0.2" width="0.15" height="0.4" depth="0.3" color="#F5F5DC"></a-box>
+      <a-sphere position="0 0.75 0.3" radius="0.15" color="#F5F5DC"></a-sphere>
+    </a-entity>
+
+    <!-- Alfiles -->
+    <a-entity id="alfil-b1" position="-1.5 0.5 3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.05" height="0.9" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.6 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    
+    <a-entity id="alfil-b2" position="1.5 0.5 3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.05" height="0.9" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.6 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+
+    <!-- Reina -->
+    <a-entity id="reina-b" position="-0.5 0.5 3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.08" height="1" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.7 0" radius="0.15" color="#F5F5DC"></a-sphere>
+      <a-cone position="0 0.75 0" radius-bottom="0.08" radius-top="0.02" height="0.2" color="#FFD700"></a-cone>
+    </a-entity>
+
+    <!-- Rey -->
+    <a-entity id="rey-b" position="0.5 0.5 3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.1" height="1.1" color="#F5F5DC"></a-cone>
+      <a-box position="0 0.75 0" width="0.3" height="0.05" depth="0.05" color="#FFD700"></a-box>
+      <a-box position="0 0.75 0" width="0.05" height="0.3" depth="0.05" color="#FFD700"></a-box>
+    </a-entity>
+
+    <!-- Peones Blancos -->
+    <a-entity id="peon-b1" position="-3.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b2" position="-2.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b3" position="-1.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b4" position="-0.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b5" position="0.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b6" position="1.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b7" position="2.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-b8" position="3.5 0.4 2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#F5F5DC"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#F5F5DC"></a-sphere>
+    </a-entity>
+
+    <!-- Piezas Negras -->
+    <!-- Torres -->
+    <a-entity id="torre-n1" position="-3.5 0.5 -3.5">
+      <a-cylinder radius="0.3" height="0.8" color="#2C2C2C"></a-cylinder>
+      <a-box position="0 0.5 0" width="0.7" height="0.2" depth="0.7" color="#2C2C2C"></a-box>
+      <a-box position="-0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+      <a-box position="0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+      <a-box position="-0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+      <a-box position="0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+    </a-entity>
+    
+    <a-entity id="torre-n2" position="3.5 0.5 -3.5">
+      <a-cylinder radius="0.3" height="0.8" color="#2C2C2C"></a-cylinder>
+      <a-box position="0 0.5 0" width="0.7" height="0.2" depth="0.7" color="#2C2C2C"></a-box>
+      <a-box position="-0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+      <a-box position="0.2 0.65 -0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+      <a-box position="-0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+      <a-box position="0.2 0.65 0.2" width="0.1" height="0.2" depth="0.1" color="#2C2C2C"></a-box>
+    </a-entity>
+
+    <!-- Caballos -->
+    <a-entity id="caballo-n1" position="-2.5 0.5 -3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.1" height="0.8" color="#2C2C2C"></a-cone>
+      <a-box position="0 0.5 -0.2" width="0.15" height="0.4" depth="0.3" color="#2C2C2C"></a-box>
+      <a-sphere position="0 0.75 -0.3" radius="0.15" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    
+    <a-entity id="caballo-n2" position="2.5 0.5 -3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.1" height="0.8" color="#2C2C2C"></a-cone>
+      <a-box position="0 0.5 -0.2" width="0.15" height="0.4" depth="0.3" color="#2C2C2C"></a-box>
+      <a-sphere position="0 0.75 -0.3" radius="0.15" color="#2C2C2C"></a-sphere>
+    </a-entity>
+
+    <!-- Alfiles -->
+    <a-entity id="alfil-n1" position="-1.5 0.5 -3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.05" height="0.9" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.6 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    
+    <a-entity id="alfil-n2" position="1.5 0.5 -3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.05" height="0.9" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.6 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+
+    <!-- Reina -->
+    <a-entity id="reina-n" position="0.5 0.5 -3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.08" height="1" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.7 0" radius="0.15" color="#2C2C2C"></a-sphere>
+      <a-cone position="0 0.75 0" radius-bottom="0.08" radius-top="0.02" height="0.2" color="#FFD700"></a-cone>
+    </a-entity>
+
+    <!-- Rey -->
+    <a-entity id="rey-n" position="-0.5 0.5 -3.5">
+      <a-cone radius-bottom="0.25" radius-top="0.1" height="1.1" color="#2C2C2C"></a-cone>
+      <a-box position="0 0.75 0" width="0.3" height="0.05" depth="0.05" color="#FFD700"></a-box>
+      <a-box position="0 0.75 0" width="0.05" height="0.3" depth="0.05" color="#FFD700"></a-box>
+    </a-entity>
+
+    <!-- Peones Negros -->
+    <a-entity id="peon-n1" position="-3.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n2" position="-2.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n3" position="-1.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n4" position="-0.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n5" position="0.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-core>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n6" position="1.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n7" position="2.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+    <a-entity id="peon-n8" position="3.5 0.4 -2.5">
+      <a-cone radius-bottom="0.2" radius-top="0.08" height="0.7" color="#2C2C2C"></a-cone>
+      <a-sphere position="0 0.45 0" radius="0.12" color="#2C2C2C"></a-sphere>
+    </a-entity>
+
+    <!-- Suelo -->
+    <a-plane position="0 -1 0" rotation="-90 0 0" width="50" height="50" color="#228B22"></a-plane>
+  </a-scene>
+
+  <script>
+    // Generar el tablero de ajedrez
+    const casillasEl = document.getElementById('casillas');
+    const tamañoCasilla = 1;
+    
+    for (let fila = 0; fila < 8; fila++) {
+      for (let col = 0; col < 8; col++) {
+        const casilla = document.createElement('a-box');
+        const x = -3.5 + col * tamañoCasilla;
+        const z = -3.5 + fila * tamañoCasilla;
+        
+        // Alternar colores del tablero
+        const esBlanca = (fila + col) % 2 === 0;
+        const color = esBlanca ? '#F0D9B5' : '#B58863';
+        
+        casilla.setAttribute('position', `${x} 0 ${z}`);
+        casilla.setAttribute('width', tamañoCasilla);
+        casilla.setAttribute('height', '0.1');
+        casilla.setAttribute('depth', tamañoCasilla);
+        casilla.setAttribute('color', color);
+        
+        casillasEl.appendChild(casilla);
+      }
+    }
+  </script>
+</body>
+</html>
